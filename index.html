@@ -1,47 +1,118 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Budget Tracker</title>
-
-    <!-- Link CSS file -->
-    <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A simple static personal budget and expense tracker project.">
+  <title>My Budget Tracker</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <header class="page-header" id="top">
+    <img
+      class="brand-icon"
+      src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='5' y='13' width='54' height='42' rx='8' fill='%23ffffff'/%3E%3Cpath d='M5 23h54' stroke='%23315c91' stroke-width='5'/%3E%3Cpath d='M38 37h21v12H38a6 6 0 0 1 0-12Z' fill='%23d9f2e3' stroke='%23315c91' stroke-width='3'/%3E%3Ccircle cx='44' cy='43' r='2' fill='%23315c91'/%3E%3C/svg%3E"
+      alt="Budget Tracker wallet icon"
+      width="56">
+    <div>
+      <h1>My Budget Tracker</h1>
+      <p>Track your income and expenses in one place.</p>
+    </div>
+  </header>
 
-    <!-- Main heading -->
-    <header>
-        <h1>My Budget Tracker</h1>
-        <p>Track your income and expenses in one place.</p>
-    </header>
-
-    <!-- Add Expense Section -->
-    <section class="expense-form" id="add-expense">
-        <h2>Add Expense</h2>
-
-        <label for="expense-name">Expense Name:</label>
-        <input type="text" id="expense-name" placeholder="Enter expense name">
-
-        <label for="amount">Amount:</label>
-        <input type="number" id="amount" placeholder="Enter amount">
-
-        <label for="category">Category:</label>
-        <select id="category">
-            <option value="">Select category</option>
+  <main>
+    <section class="panel add-expense" id="add-expense" aria-labelledby="add-expense-title">
+      <h2 id="add-expense-title">Add Expense</h2>
+      <form class="expense-form">
+        <div class="form-field">
+          <label for="expense-name">Expense name</label>
+          <input id="expense-name" name="expense-name" type="text" placeholder="e.g. Groceries">
+        </div>
+        <div class="form-field">
+          <label for="expense-amount">Amount</label>
+          <input id="expense-amount" name="expense-amount" type="number" min="0" step="0.01" placeholder="0.00">
+        </div>
+        <div class="form-field">
+          <label for="expense-category">Category</label>
+          <select id="expense-category" name="expense-category">
             <option value="food">Food</option>
             <option value="transport">Transport</option>
-            <option value="education">Education</option>
+            <option value="rent">Rent</option>
+            <option value="entertainment">Entertainment</option>
             <option value="other">Other</option>
-        </select>
+          </select>
+        </div>
+        <button type="button">Add Expense</button>
+      </form>
     </section>
 
-    <!-- Your Expenses Section -->
-    <section class="expenses-list" id="your-expenses">
-        <h2>Your Expenses</h2>
-        <p>No expenses yet.</p>
+    <section class="panel expenses" id="your-expenses" aria-labelledby="expenses-title">
+      <h2 id="expenses-title">Your Expenses</h2>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Name</th>
+              <th scope="col">Amount</th>
+              <th scope="col">Category</th>
+              <th scope="col">Date</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Groceries</td>
+              <td>2,450.00</td>
+              <td>Food</td>
+              <td>2026-12-01</td>
+            </tr>
+            <tr>
+              <td>Bus fare</td>
+              <td>180.00</td>
+              <td>Transport</td>
+              <td>2026-12-02</td>
+            </tr>
+            <tr>
+              <td>Monthly rent</td>
+              <td>18,000.00</td>
+              <td>Rent</td>
+              <td>2026-12-03</td>
+            </tr>
+            <tr>
+              <td>Movie ticket</td>
+              <td>1,200.00</td>
+              <td>Entertainment</td>
+              <td>2026-12-03</td>
+            </tr>
+            <tr>
+              <td>Mobile data</td>
+              <td>500.00</td>
+              <td>Other</td>
+              <td>2026-12-04</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </section>
 
+    <section class="panel guide" aria-labelledby="guide-title">
+      <h2 id="guide-title">Budgeting Tip</h2>
+      <div class="video-frame">
+        <iframe
+          src="https://www.youtube-nocookie.com/embed/12uPxYi9rFo"
+          title="A beginner's guide to monthly budgeting"
+          width="560"
+          height="315"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen></iframe>
+      </div>
+    </section>
+
+    <details class="panel how-to">
+      <summary>How to use this tracker</summary>
+      <p>Enter an expense name and amount, choose a category, then use the Add Expense button. This Week 2 version is a static HTML and CSS example, so the button does not save or add entries yet.</p>
+    </details>
+  </main>
 </body>
 </html>

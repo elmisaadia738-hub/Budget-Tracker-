@@ -1,48 +1,191 @@
-
-/* Element selector */
+/* Element selectors set the page-wide foundation. */
 body {
-    font-family: Arial, sans-serif;
-    background-color: #f4f4f4;
-    margin: 0;
-    padding: 20px;
+  margin: 0;
+  padding: 2rem;
+  font-family: Arial, sans-serif;
+  line-height: 1.5;
+  color: #243047;
+  background: #f3f6fa;
 }
 
-/* Element selector */
-header {
-    background-color: #234f3d;
-    color: white;
-    text-align: center;
-    padding: 25px;
-    border-radius: 10px;
+/* ID selector styles the page heading area. */
+#top {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  max-width: 860px;
+  margin: 0 auto 1.5rem;
+  padding: 1.5rem;
+  color: #ffffff;
+  background: #315c91;
+  border-radius: 10px;
 }
 
-/* Class selector */
-.expense-form {
-    background-color: white;
-    padding: 20px;
-    margin-top: 20px;
-    border-radius: 10px;
+.brand-icon {
+  flex: 0 0 auto;
+  height: auto;
 }
 
-/* ID selector */
-#add-expense {
-    border: 2px solid #234f3d;
+h1,
+h2 {
+  margin-top: 0;
 }
 
-/* Class selector */
-.expenses-list {
-    background-color: #e2f0e8;
-    padding: 20px;
-    margin-top: 20px;
-    border-radius: 10px;
+#top h1 {
+  margin-bottom: 0.25rem;
 }
 
-/* Element selector */
-input, select {
-    display: block;
-    width: 100%;
-    padding: 10px;
-    margin-top: 8px;
-    margin-bottom: 15px;
-    box-sizing: border-box;
+#top p {
+  margin: 0;
+}
+
+main {
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+/* Class selectors give each section a distinct surface. */
+.panel {
+  margin-bottom: 1rem;
+  padding: 1.5rem;
+  border-radius: 10px;
+}
+
+.add-expense {
+  background: #e7f2eb;
+}
+
+.expenses {
+  background: #ffffff;
+}
+
+.guide,
+.how-to {
+  background: #fff3dc;
+}
+
+/* Direct-child selector targets the form in the Add Expense section. */
+.add-expense > form {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  align-items: end;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+input:not([type="submit"]),
+select {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 2.65rem;
+  padding: 0.6rem;
+  border: 1px solid #aab5c3;
+  border-radius: 5px;
+  font: inherit;
+  background: #ffffff;
+}
+
+/* Focus pseudo-class makes the active control easy to see. */
+input:focus,
+select:focus {
+  outline: 3px solid #8ab7e8;
+  outline-offset: 2px;
+}
+
+button {
+  min-height: 2.65rem;
+  padding: 0.6rem 1rem;
+  border: 0;
+  border-radius: 5px;
+  color: #ffffff;
+  background: #315c91;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #24466f;
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+}
+
+/* Descendant selector styles all header and data cells in the expenses table. */
+.expenses th,
+.expenses td {
+  padding: 0.75rem;
+  border: 1px solid #cbd4df;
+  text-align: left;
+}
+
+.expenses thead {
+  color: #ffffff;
+  background: #315c91;
+}
+
+/* Position pseudo-class: alternate row color, then add a subtle hover state. */
+.expenses tbody tr:nth-child(even) {
+  background: #edf3f8;
+}
+
+.expenses tbody tr:hover {
+  background: #d9e9f7;
+}
+
+.video-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #dce4ed;
+}
+
+.video-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.how-to summary {
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.how-to p {
+  margin-bottom: 0;
+}
+
+@media (max-width: 700px) {
+  body {
+    padding: 1rem;
+  }
+
+  #top {
+    align-items: flex-start;
+    padding: 1rem;
+  }
+
+  .panel {
+    padding: 1rem;
+  }
+
+  .add-expense > form {
+    grid-template-columns: 1fr;
+  }
 }
