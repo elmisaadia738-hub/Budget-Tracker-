@@ -1,27 +1,28 @@
-# My Budget Tracker
+# SpendWise Budget Dashboard
 
-A static HTML and CSS personal budget tracker. This project extends the Week 1 skeleton with the Week 2 expense table, form, multimedia, and CSS selector work, then applies the Week 3 visual identity and layout requirements.
+SpendWise is the next static stage of the personal budget tracker. It rebuilds the page as a responsive dashboard shell using CSS Grid and Flexbox. The dashboard uses realistic sample amounts and has no working expense-entry functionality yet.
 
 ## Project files
 
-- `index.html` contains the page heading, Add Expense form, sample expense table, budgeting video, and collapsible usage guide.
-- `style.css` contains the color palette, Google Fonts setup, typography, responsive layout, form and table styling, and box model rules.
+- `index.html` provides the sidebar navigation, dashboard header, monthly summary, six category cards, and recent transactions table.
+- `style.css` defines the theme variables, typography, grid and flex layouts, responsive single-column layout, dark theme variables, and card interactions.
 
-## Visual design
+## Dashboard sections
 
-- **Palette:** deep forest green for the main identity, soft mint and off-white surfaces, a warm amber accent, and muted green-gray text.
-- **Typography:** Manrope for headings and DM Sans for body text, with local serif and sans-serif fallback fonts.
-- **Cards and spacing:** margin separates the heading, form, table, and supporting sections; padding, borders, rounded corners, and a light shadow define each card.
-- **Form and table:** consistent rounded controls, visible focus styling, a colored table header, alternating row color, and a subtle hover state.
+- **Sidebar:** SpendWise identity and navigation links to the overview, categories, and transactions sections.
+- **Header:** A dashboard greeting, month label, and static Add Expense button.
+- **Monthly summary:** Planned budget, spending to date, and remaining amount.
+- **Category cards:** Food, Transport, Rent, Entertainment, Savings, and Utilities, each with sample amounts and a visual budget progress bar.
+- **Recent transactions:** A short static table to keep the expense-tracking context visible.
 
-## Included structure
+## Layout and accessibility
 
-- A form with labeled expense name and amount inputs, a category dropdown with five options, and a button with `type="button"`.
-- An expense table with a header and five sample rows.
-- A wallet icon and an embedded budgeting video.
-- A collapsible “How to use this tracker” guide.
-- CSS selector examples including a direct-child selector, descendant selectors, `:nth-child(even)`, `:hover`, `:focus`, and `:not()`.
+- CSS Grid creates the overall sidebar/content shell and the summary and category card grids.
+- Flexbox arranges sidebar links, header content, and the content inside cards.
+- At widths below 768px, the page and card grids use a single-column layout.
+- Category cards can receive keyboard focus and use a 200ms hover/focus transition.
+- `:root` custom properties define the light palette. The dark-mode media query overrides only those variables.
 
 ## Run the page
 
-Keep `index.html` and `style.css` together, then open `index.html` in a web browser. Google Fonts and the embedded video require an internet connection; fallback fonts are provided. The form is visual only, so its button does not save or add expenses yet.
+Keep `index.html` and `style.css` together, then open `index.html` in a browser. Google Fonts load from the internet; fallback fonts are included. All displayed financial amounts and controls are static examples.
