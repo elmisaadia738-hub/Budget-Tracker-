@@ -24,10 +24,10 @@ https://spendwise-budget-tracker-5fyh.netlify.app/
 The public GitHub repository was imported into Netlify as a static site. Netlify detected that no build command is needed and publishes the repository root. The site uses the custom subdomain `spendwise-budget-tracker-5fyh.netlify.app`.
 
 ## Deployment test
-A visible dashboard footer update was committed to the `main` branch as `Add visible deployment verification update`. Netlify is configured to deploy GitHub updates automatically; the deployment status is being checked.
+The visible dashboard footer was changed to “Deployment update verified” and committed to `main` as `Add visible deployment verification update`. Netlify Activity showed that commit as **Live** and **Published**, confirming automatic deployment from GitHub.
 
 ## Challenges encountered
 The preferred Netlify site name, `spendwise-budget-tracker`, was already in use, so the available generated name `spendwise-budget-tracker-5fyh` was selected.
 
 ## Lessons learned
-A static website can be deployed without a build step. Linking Netlify to a GitHub repository sets up a deployment path for later commits, and a visible change helps confirm that automatic publishing works.
+A static website can be deployed without a build step. Linking Netlify to a GitHub repository sets up automatic publishing, and a visible change plus the deployment activity timeline confirms that later commits are live.
