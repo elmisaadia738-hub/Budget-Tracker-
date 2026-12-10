@@ -1,37 +1,33 @@
 # SpendWise Budget Dashboard
 
-SpendWise is a responsive personal budget dashboard. Its Week 6 JavaScript foundation asks for a monthly budget and total expenses, calculates the remaining balance, and prints clearly labeled results in the browser console. The dashboard cards remain sample content; the prompt calculation is a separate learning exercise and does not yet update the cards.
+## Project description
+SpendWise is a responsive personal budget dashboard for viewing a monthly budget, spending summaries, category budgets, and recent transactions. The dashboard uses sample information. Its JavaScript foundation demonstrates collecting a monthly budget and expenses, calculating the remaining balance, and logging labeled results in the browser console.
+
+## Technologies used
+- HTML5
+- CSS3 (Grid, Flexbox, custom properties, responsive and dark-theme styles)
+- JavaScript
+- Google Fonts
 
 ## Project files
+- `index.html` contains the dashboard structure, navigation, summary cards, six category cards, and recent transactions table.
+- `style.css` provides the theme, typography, responsive layouts, and card interactions.
+- `script.js` collects and validates budget inputs, calculates the remaining balance, and logs results.
 
-- `index.html` provides the sidebar navigation, dashboard header, monthly summary, six category cards, and recent transactions table.
-- `style.css` defines the theme variables, typography, grid and flex layouts, responsive single-column layout, dark theme variables, and card interactions.
-- `script.js` collects numeric budget and expense input, validates it, calculates the balance, and logs the result.
+## GitHub repository
+[SpendWise on GitHub](https://github.com/elmisaadia738-hub/Budget-Tracker-) (public, `main` branch)
 
-## Dashboard sections
+## Live Netlify website
+https://spendwise-budget-tracker-5fyh.netlify.app/
 
-- **Sidebar:** SpendWise identity and navigation links to the overview, categories, and transactions sections.
-- **Header:** A dashboard greeting, month label, and static Add Expense button.
-- **Monthly summary:** Planned budget, spending to date, and remaining amount.
-- **Category cards:** Food, Transport, Rent, Entertainment, Savings, and Utilities, each with sample amounts and a visual budget progress bar.
-- **Recent transactions:** A short static table to keep the expense-tracking context visible.
+## Deployment process
+The public GitHub repository was imported into Netlify as a static site. Netlify detected that no build command is needed and publishes the repository root. The site uses the custom subdomain `spendwise-budget-tracker-5fyh.netlify.app`.
 
-## Layout and accessibility
+## Deployment test
+A visible dashboard footer update was committed to the `main` branch as `Add visible deployment verification update`. Netlify is configured to deploy GitHub updates automatically; the deployment status is being checked.
 
-- CSS Grid creates the overall sidebar/content shell and the summary and category card grids.
-- Flexbox arranges sidebar links, header content, and the content inside cards.
-- At widths below 768px, the page and card grids use a single-column layout.
-- Category cards can receive keyboard focus and use a 200ms hover/focus transition.
-- `:root` custom properties define the light palette. The dark-mode media query overrides only those variables.
+## Challenges encountered
+The preferred Netlify site name, `spendwise-budget-tracker`, was already in use, so the available generated name `spendwise-budget-tracker-5fyh` was selected.
 
-## Run the page
-
-Keep all four project files together and open `index.html` in a browser. JavaScript prompts ask for a monthly budget and total expenses. Open the browser Developer Tools and select **Console** to see the labeled calculation. Google Fonts load from the internet; fallback fonts are included.
-
-## JavaScript concepts used
-
-- **Variables and data types:** `monthlyBudget` and `totalExpenses` store user-entered numbers; the currency label is a string, and canceled or invalid inputs are handled explicitly.
-- **User input:** `prompt()` collects the monthly budget and total expenses. Input is converted to numbers and checked to ensure it is finite and non-negative.
-- **Calculations:** the remaining balance is calculated by subtracting expenses from the budget. A negative balance means spending exceeded the budget.
-- **Functions:** `getAmountFromPrompt()` handles input and validation, `calculateBalance()` performs the subtraction, and `displayBudgetResults()` prints formatted, labeled results.
-- **Console output:** the monthly budget, total expenses, and remaining balance are logged with the `KSh` currency label.
+## Lessons learned
+A static website can be deployed without a build step. Linking Netlify to a GitHub repository sets up a deployment path for later commits, and a visible change helps confirm that automatic publishing works.
